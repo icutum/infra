@@ -28,9 +28,9 @@ run "md_size_mapping_is_correct" {
 
   assert {
     condition = alltrue([
-      for name, vm in module.vm : local.vms[name].size != "md" || vm.cores == 2
+      for name, vm in module.vm : local.vms[name].size != "md" || vm.cores == 4
     ])
-    error_message = "md VMs should have 2 cores"
+    error_message = "md VMs should have 4 cores"
   }
 
   assert {
@@ -42,9 +42,9 @@ run "md_size_mapping_is_correct" {
 
   assert {
     condition = alltrue([
-      for name, vm in module.vm : local.vms[name].size != "md" || vm.disk == 32
+      for name, vm in module.vm : local.vms[name].size != "md" || vm.disk == 64
     ])
-    error_message = "md VMs should have 32 GiB disk"
+    error_message = "md VMs should have 64 GiB disk"
   }
 }
 
@@ -53,9 +53,9 @@ run "lg_size_mapping_is_correct" {
 
   assert {
     condition = alltrue([
-      for name, vm in module.vm : local.vms[name].size != "lg" || vm.cores == 4
+      for name, vm in module.vm : local.vms[name].size != "lg" || vm.cores == 8
     ])
-    error_message = "lg VMs should have 4 cores"
+    error_message = "lg VMs should have 8 cores"
   }
 
   assert {
