@@ -1,6 +1,6 @@
 ## Overview
 
-Terraform project that manages my Proxmox homelab. It uses [Actions Runner Controller](https://docs.github.com/en/actions/concepts/runners/actions-runner-controller) to run workflows inside my local network, and [HCP Terraform](https://developer.hashicorp.com/terraform/cloud-docs) to store the remote state with the purpose of mirroring a cloud-like IaC workflow as closely as possible
+Terraform project that manages my Proxmox homelab. It uses [Actions Runner Controller](https://docs.github.com/en/actions/concepts/runners/actions-runner-controller) to run workflows inside my local network, and [Cloudflare R2](https://developers.cloudflare.com/terraform/advanced-topics/remote-backend/) to store the remote state with the purpose of mirroring a cloud-like IaC workflow as closely as possible
 
 ---
 
@@ -29,7 +29,7 @@ $ cp terraform.tfvars.example terraform.tfvars
 $ vi terraform.tfvars
 ```
 
-As this project uses HCP Terraform as backend, you also have to add a HCP Terraform API token in the environment file, so the container can use it when executing Terraform:
+As this project uses Cloudflare R2 as backend, you also have to add the required access key, secret and account id in the environment file, so the container can use it when executing Terraform:
 
 ```bash
 $ cp .env.example .env
