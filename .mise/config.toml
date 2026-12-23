@@ -1,0 +1,25 @@
+min_version = "2026.12.0"
+monorepo_root = true
+
+[env]
+_.file = ".env"
+
+[tools]
+lefthook = "2.3.3"
+"github:oxc-project/oxc" = { version = "0.84.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
+opentofu = "1.13.13"
+zizmor = "1.33.1"
+
+[monorepo]
+# A glob skips directories without a mise.toml. Any other
+# top-level directory with a mise.toml becomes a project too.
+config_roots = ["*"]
+# No project declares tools, so .mise/mise.lock is the only lockfile; this
+# keeps it there once mise 2027.6.0 defaults to a lockfile at the root.
+lockfile = false
+
+[settings]
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "macos-x64"]
+
+[hooks]
+postinstall = "lefthook install"

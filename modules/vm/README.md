@@ -1,4 +1,4 @@
-# Proxmox VM Terraform Module
+# Proxmox VM OpenTofu Module
 
 ## Overview
 
@@ -11,7 +11,7 @@ It clones a VM from an existing template and configures compute resources, disk,
 
 ```hcl
 module "vm" {
-  source = "./modules/vm"
+  source = "../../modules/vm"
 
   name        = "vm-example"
   node_name   = "pve"
@@ -35,7 +35,7 @@ module "vm" {
 ## Inputs
 
 | Name           | Type   | Default | Description                                                        |
-| -------------- | ------ | ------  | ------------------------------------------------------------------ |
+| -------------- | ------ | ------- | ------------------------------------------------------------------ |
 | name           | string | n/a     | Hostname and display name assigned to the virtual machine          |
 | node_name      | string | n/a     | Proxmox node where the virtual machine will be created             |
 | vm_id          | number | n/a     | Unique Proxmox VM identifier (must not conflict with existing VMs) |
@@ -52,8 +52,8 @@ module "vm" {
 
 ## Outputs
 
-| Name                     | Description                                                        |
-| ------------------------ | ------------------------------------------------------------------ |
-| cores                    | Number of CPU cores allocated to the virtual machine               |
-| memory                   | Amount of RAM allocated to the virtual machine in MB               |
-| disk                     | Disk size for the virtual machine in GB                            |
+| Name   | Description                                          |
+| ------ | ---------------------------------------------------- |
+| cores  | Number of CPU cores allocated to the virtual machine |
+| memory | Amount of RAM allocated to the virtual machine in MB |
+| disk   | Disk size for the virtual machine in GB              |
