@@ -4,22 +4,25 @@ name: plan
 on:
   pull_request:
     paths:
-      - "**/*.tf"
+      - "**/*.tofu"
       - ".github/workflows/**"
 
 permissions: {}
 
 jobs:
-  terraform-plan:
-    name: Terraform Plan
+  opentofu-plan:
+    name: OpenTofu Plan
     runs-on: arc-runner-set
+    defaults:
+      run:
+        working-directory: environments/prod
     environment: manual-approval
     permissions:
       contents: read
     env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      AWS_ENDPOINT_URL_S3: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_ENDPOINT_URL_S3: ${{ secrets.AWS_ENDPOINT_URL_S3 }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -27,33 +30,33 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2
         with:
-          terraform_version: "1.17.3"
-          terraform_wrapper: false
+          tofu_version: "1.13.13"
+          tofu_wrapper: false
 
-      - name: Terraform Format
-        run: terraform fmt -check -recursive
+      - name: OpenTofu Format
+        run: tofu fmt -check -recursive . ../../modules
 
-      - name: Terraform Init
-        run: terraform init -input=false
+      - name: OpenTofu Init
+        run: tofu init -input=false
 
-      - name: Terraform Validate
-        run: terraform validate -no-color
+      - name: OpenTofu Validate
+        run: tofu validate -no-color
 
-      - name: Terraform Test
+      - name: OpenTofu Test
         env:
           TF_VAR_proxmox_api_url: ${{ secrets.PROXMOX_API_URL }}
           TF_VAR_proxmox_api_token: ${{ secrets.PROXMOX_API_TOKEN }}
           TF_VAR_ssh_public_key: ${{ secrets.SSH_PUBLIC_KEY }}
           TF_VAR_checkmk_password: ${{ secrets.CHECKMK_PASSWORD }}
-        run: terraform test -no-color
+        run: tofu test -no-color
 
-      - name: Terraform Plan
+      - name: OpenTofu Plan
         env:
           TF_VAR_proxmox_api_url: ${{ secrets.PROXMOX_API_URL }}
           TF_VAR_proxmox_api_token: ${{ secrets.PROXMOX_API_TOKEN }}
           TF_VAR_ssh_public_key: ${{ secrets.SSH_PUBLIC_KEY }}
           TF_VAR_checkmk_password: ${{ secrets.CHECKMK_PASSWORD }}
-        run: terraform plan -no-color -input=false
+        run: tofu plan -no-color -input=false

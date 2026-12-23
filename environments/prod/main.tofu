@@ -24,7 +24,7 @@ locals {
 }
 
 module "template" {
-  source   = "./modules/template"
+  source   = "../../modules/template"
   for_each = local.templates
 
   vm_id     = each.key
@@ -41,7 +41,7 @@ module "template" {
 }
 
 module "vm" {
-  source   = "./modules/vm"
+  source   = "../../modules/vm"
   for_each = local.vms
 
   vm_id     = each.key

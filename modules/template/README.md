@@ -1,4 +1,4 @@
-# Proxmox Template Terraform Module
+# Proxmox Template OpenTofu Module
 
 ## Overview
 
@@ -10,7 +10,7 @@ This module provisions a virtual machine template with cloud-init in Proxmox usi
 
 ```hcl
 module "template" {
-  source = "./modules/template"
+  source = "../../modules/template"
 
   name      = "template-example"
   node_name = "pve"
@@ -44,6 +44,6 @@ module "template" {
 
 ## Outputs
 
-| Name                     | Description                                                        |
-| ------------------------ | ------------------------------------------------------------------ |
-| vm_id                    | The ID of the template VM, used as cloning source                  |
+| Name  | Description                                       |
+| ----- | ------------------------------------------------- |
+| vm_id | The ID of the template VM, used as cloning source |
