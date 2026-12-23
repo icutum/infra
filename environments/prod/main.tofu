@@ -1,7 +1,7 @@
 locals {
   templates = {
     901 = { name = "template-debian-13", url = "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.raw", file_name = "debian-13-amd64.raw", pre_enrolled_keys = true }
-    902 = { name = "template-talos-1.14.7", url = "https://factory.talos.dev/image/d30235af7822d8ab9218631278e8cf545cdccb30650607f2211e4f670489587f/v1.14.7/nocloud-amd64-secureboot.raw", file_name = "talos-1.14.7-amd64.raw", pre_enrolled_keys = false }
+    902 = { name = "template-talos-1.15.0", url = "https://factory.talos.dev/image/d30235af7822d8ab9218631278e8cf545cdccb30650607f2211e4f670489587f/v1.15.0/nocloud-amd64-secureboot.raw", file_name = "talos-1.15.0-amd64.raw", pre_enrolled_keys = false }
   }
 
   vms = {
