@@ -22,18 +22,7 @@ name = "lock-mise"
 run = 'mise lock && git add -A -- .mise ":(exclude).mise/*.toml"'
 
 [pre-commit.commands.format-oxfmt]
-glob = [
-  "*.json",
-  "*.json5",
-  "*.jsonc",
-  "*.md",
-  "*.markdown",
-  "*.mdx",
-  "*.toml",
-  "*.tf",
-  "*.tofu",
-  "*.hcl",
-]
+glob = ["*.json", "*.json5", "*.jsonc", "*.md", "*.markdown", "*.mdx", "*.toml"]
 # mise lock sidecars are digest-pinned in mise.lock; reformatting them makes
 # `mise install --locked` fail with a digest mismatch. The mise config belongs
 # to the mise job: a second writer could rewrite it while mise lock reads it.
