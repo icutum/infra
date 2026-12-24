@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.json linguist-detectable linguist-language=JSON
+*.json5 linguist-detectable linguist-language=JSON5
+*.md linguist-detectable linguist-language=MARKDOWN
+*.toml linguist-detectable linguist-language=TOML
+*.tf linguist-detectable linguist-language=HCL
+*.tofu linguist-detectable linguist-language=HCL
+*.hcl linguist-detectable linguist-language=HCL
