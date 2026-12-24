@@ -1,3 +1,8 @@
 {
-  "recommendations": ["opentofu.vscode-opentofu", "tamasfe.even-better-toml", "hverlin.mise-vscode"]
+  "recommendations": [
+    "opentofu.vscode-opentofu",
+    "tamasfe.even-better-toml",
+    "hverlin.mise-vscode",
+    "editorconfig.editorconfig"
+  ]
 }
