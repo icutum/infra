@@ -11,3 +11,5 @@
   color: 027fa0
 - name: renovate/github-release
   color: 027fa0
+- name: renovate/opentofu
+  color: 5c4ee5

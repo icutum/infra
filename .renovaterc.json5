@@ -45,6 +45,10 @@
       addLabels: ["type/digest"],
     },
     {
+      matchDatasources: ["terraform"],
+      addLabels: ["renovate/opentofu"],
+    },
+    {
       matchManagers: ["github-actions"],
       addLabels: ["renovate/github-action"],
     },
