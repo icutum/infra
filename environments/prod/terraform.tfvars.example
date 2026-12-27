@@ -1,4 +1,3 @@
 proxmox_api_url   = ""
 proxmox_api_token = ""
 ssh_public_key    = ""
-checkmk_password  = ""
