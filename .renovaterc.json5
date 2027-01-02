@@ -45,7 +45,11 @@
       addLabels: ["type/digest"],
     },
     {
-      matchDatasources: ["terraform"],
+      matchDatasources: ["terraform-provider"],
+      addLabels: ["renovate/opentofu"],
+    },
+    {
+      matchPackageNames: ["opentofu/opentofu"],
       addLabels: ["renovate/opentofu"],
     },
     {
